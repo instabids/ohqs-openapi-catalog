@@ -1,0 +1,454 @@
+{
+  "openapi": "3.1.0",
+  "jsonSchemaDialect": "https://json-schema.org/draft/2020-12/schema",
+  "info": {
+    "title": "InstaBids Open Home Public Read-Only Catalog API",
+    "summary": "Read-only public HTTP GET endpoints for residential sizing calculators, shadcn/ui calculator registry items, OHQS v1 scope checklists, public-record research datasets, Atom syndication, and oEmbed metadata.",
+    "description": "InstaBids is an AI-run marketplace for homeowners and property managers: describe a home job once, by chat or through your own AI assistant, add photos, and contractors bid in writing on the same scope, compared apples to apples, with no phone calls or home visits before you pick. Homeowners anywhere in the US can post a job; once you send it, InstaBids finds contractors to bid on it.\n\nThis OpenAPI 3.1.0 document describes strictly public, unauthenticated, read-only HTTP GET endpoints served on https://instabids.ai. Every endpoint returns physical dimensions, engineering sizing formulas, structured Open Home Quote Standard (OHQS) v1 scope metadata, installable UI component definitions, or dated public-record references — never invented dollar prices, contractor rankings, or private user data.",
+    "version": "1.0.0",
+    "contact": {
+      "name": "InstaBids Labs, Inc.",
+      "url": "https://instabids.ai",
+      "email": "support@instabids.ai"
+    },
+    "license": {
+      "name": "MIT",
+      "identifier": "MIT"
+    }
+  },
+  "servers": [
+    {
+      "url": "https://instabids.ai",
+      "description": "Public read-only production host for InstaBids open data, calculators, shadcn/ui registry, and OHQS v1 resources."
+    }
+  ],
+  "tags": [
+    {
+      "name": "Discovery",
+      "description": "Machine-readable LLM overview and public index entry points."
+    },
+    {
+      "name": "Calculators",
+      "description": "Public JSON indexes and datasets for physical residential sizing calculators (zero invented prices)."
+    },
+    {
+      "name": "UI Registry",
+      "description": "Public shadcn/ui component registry manifest and individual installable component definitions under /us/r/."
+    },
+    {
+      "name": "Scope Standards",
+      "description": "Open Home Quote Standard (OHQS) v1 bilingual scope checklists, municipal permit coverage matrix, and bid-sheet builder data."
+    },
+    {
+      "name": "Open Research",
+      "description": "Dated primary-source public-record U.S. residential project research datasets."
+    },
+    {
+      "name": "Syndication & Embeds",
+      "description": "Atom syndication feed with WebSub hub and oEmbed JSON discovery for public pages."
+    }
+  ],
+  "paths": {
+    "/llms.txt": {
+      "get": {
+        "operationId": "getLlmsOverview",
+        "summary": "Read the canonical llms.txt overview",
+        "description": "Returns the canonical plain-text llms.txt overview for AI assistants, search agents, and coding tools describing InstaBids public resources and endpoints.",
+        "tags": ["Discovery"],
+        "responses": {
+          "200": {
+            "description": "Plain-text llms.txt overview document.",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "string",
+                  "description": "Markdown-formatted llms.txt overview text."
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/us/feed.xml": {
+      "get": {
+        "operationId": "getAtomFeed",
+        "summary": "Read the live Atom syndication feed",
+        "description": "Returns the live Atom 1.0 XML feed containing up to 500 public entries with WebSub hub discovery links.",
+        "tags": ["Syndication & Embeds"],
+        "responses": {
+          "200": {
+            "description": "Atom 1.0 XML document.",
+            "content": {
+              "application/atom+xml": {
+                "schema": {
+                  "type": "string",
+                  "description": "Atom 1.0 XML syndication feed."
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/us/calculators/index.json": {
+      "get": {
+        "operationId": "getCalculatorIndex",
+        "summary": "Read the public residential calculator index",
+        "description": "Returns the structured JSON index of live physical residential sizing calculators, hub links, dataset links, and machine-readable metadata on instabids.ai.",
+        "tags": ["Calculators"],
+        "responses": {
+          "200": {
+            "description": "Calculator index JSON document.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CalculatorIndex"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/us/calculators/data.json": {
+      "get": {
+        "operationId": "getCalculatorDataset",
+        "summary": "Read the public calculator standards and constants dataset",
+        "description": "Returns physical sizing constants, state building-code references, canonical hub URLs, and explicit price-boundary disclaimers for residential calculators.",
+        "tags": ["Calculators"],
+        "responses": {
+          "200": {
+            "description": "Calculator standards and constants JSON payload.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CalculatorDataset"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/us/r/registry.json": {
+      "get": {
+        "operationId": "getShadcnRegistry",
+        "summary": "Read the shadcn/ui calculator registry manifest",
+        "description": "Returns the public shadcn/ui registry manifest listing installable zero-cookie residential calculator and OHQS scope form components served under /us/r/.",
+        "tags": ["UI Registry"],
+        "responses": {
+          "200": {
+            "description": "shadcn/ui registry manifest JSON.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ShadcnRegistry"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/us/r/{item}.json": {
+      "get": {
+        "operationId": "getShadcnRegistryItem",
+        "summary": "Read a single shadcn/ui registry item definition",
+        "description": "Returns a single shadcn/ui registry item JSON definition, including its files and registryDependencies, installable via npx shadcn@latest add https://instabids.ai/us/r/{item}.json.",
+        "tags": ["UI Registry"],
+        "parameters": [
+          {
+            "name": "item",
+            "in": "path",
+            "required": true,
+            "description": "Registry item slug from /us/r/registry.json.",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "home-calculator",
+                "ohqs-scope-form",
+                "concrete-calculator",
+                "paint-calculator",
+                "roof-squares-calculator",
+                "btu-hvac-sizing-calculator",
+                "gravel-calculator",
+                "drywall-calculator",
+                "fence-materials-calculator",
+                "deck-boards-calculator",
+                "attic-insulation-sizing-calculator"
+              ]
+            },
+            "example": "concrete-calculator"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Individual shadcn/ui registry item JSON.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ShadcnRegistryItem"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Registry item slug not found."
+          }
+        }
+      }
+    },
+    "/us/scope-checklists/coverage": {
+      "get": {
+        "operationId": "getScopeChecklistCoverage",
+        "summary": "Read the OHQS v1 trade and municipal overlay coverage matrix",
+        "description": "Returns the public HTML coverage matrix listing published Open Home Quote Standard (OHQS) v1 trade packs and municipal .gov permit overlays across U.S. jurisdictions.",
+        "tags": ["Scope Standards"],
+        "responses": {
+          "200": {
+            "description": "HTML coverage matrix page.",
+            "content": {
+              "text/html": {
+                "schema": {
+                  "type": "string",
+                  "description": "Public HTML coverage matrix."
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/us/scope-checklists/contractor-bid-sheet-builder/data.json": {
+      "get": {
+        "operationId": "getScopeChecklistBuilderData",
+        "summary": "Read the OHQS v1 bid-sheet builder JSON dataset",
+        "description": "Returns the public JSON data powering the Contractor Bid-Sheet Builder, including OHQS v1 schema version, pricing and publication policies, published trade packs, and municipal permit overlays.",
+        "tags": ["Scope Standards"],
+        "responses": {
+          "200": {
+            "description": "OHQS v1 bid-sheet builder JSON dataset.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ScopeChecklistBuilderData"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/us/research/state-of-us-home-projects-2027/data.json": {
+      "get": {
+        "operationId": "getHomeProjectsResearchData",
+        "summary": "Read the 2027 U.S. Home Projects public-record research dataset",
+        "description": "Returns the machine-readable JSON dataset behind the 2027 State of U.S. Home Projects study, citing dated primary-source U.S. Census and federal/state public records.",
+        "tags": ["Open Research"],
+        "responses": {
+          "200": {
+            "description": "2027 U.S. Home Projects research JSON dataset.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HomeProjectsResearchData"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/us/oembed": {
+      "get": {
+        "operationId": "getOembedMetadata",
+        "summary": "Read oEmbed JSON metadata for a public instabids.ai URL",
+        "description": "Returns oEmbed 1.0 JSON discovery metadata (title, dimensions, provider info, and iframe details) for a public instabids.ai calculator or open-tool URL.",
+        "tags": ["Syndication & Embeds"],
+        "parameters": [
+          {
+            "name": "url",
+            "in": "query",
+            "required": true,
+            "description": "Absolute public https://instabids.ai URL to inspect.",
+            "schema": {
+              "type": "string",
+              "format": "uri"
+            },
+            "example": "https://instabids.ai/us/calculators/concrete-calculator"
+          },
+          {
+            "name": "format",
+            "in": "query",
+            "required": false,
+            "description": "Response format; json is supported.",
+            "schema": {
+              "type": "string",
+              "enum": ["json"],
+              "default": "json"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "oEmbed JSON metadata payload.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OembedResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Missing or unsupported target URL parameter."
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "CalculatorIndex": {
+        "type": "object",
+        "description": "Public JSON index of live physical residential sizing calculators.",
+        "required": ["schema_version", "provider", "index_url", "hub_url", "license"],
+        "properties": {
+          "schema_version": { "type": "string" },
+          "provider": { "type": "string" },
+          "index_url": { "type": "string", "format": "uri" },
+          "hub_url": { "type": "string", "format": "uri" },
+          "mcp_schema_url": { "type": "string", "format": "uri" },
+          "dataset_url": { "type": "string", "format": "uri" },
+          "root_data_index_url": { "type": "string", "format": "uri" },
+          "license": { "type": "string" }
+        },
+        "additionalProperties": true
+      },
+      "CalculatorDataset": {
+        "type": "object",
+        "description": "Public standards constants and reference dataset for residential sizing calculators.",
+        "required": ["schemaVersion", "license", "tool", "canonicalHub", "updated", "priceDisclaimer"],
+        "properties": {
+          "schemaVersion": { "type": "string" },
+          "license": { "type": "string" },
+          "tool": { "type": "string" },
+          "canonicalHub": { "type": "string", "format": "uri" },
+          "updated": { "type": "string" },
+          "priceDisclaimer": { "type": "string" },
+          "standardsConstants": { "type": "object" },
+          "stateBuildingCodes": { "type": ["object", "array"] }
+        },
+        "additionalProperties": true
+      },
+      "ShadcnRegistry": {
+        "type": "object",
+        "description": "Public shadcn/ui registry manifest served at /us/r/registry.json.",
+        "required": ["$schema", "name", "homepage", "items"],
+        "properties": {
+          "$schema": { "type": "string", "format": "uri" },
+          "name": { "type": "string" },
+          "homepage": { "type": "string", "format": "uri" },
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ShadcnRegistryItemSummary"
+            }
+          }
+        },
+        "additionalProperties": true
+      },
+      "ShadcnRegistryItemSummary": {
+        "type": "object",
+        "required": ["name", "type", "title", "description"],
+        "properties": {
+          "name": { "type": "string" },
+          "type": { "type": "string" },
+          "title": { "type": "string" },
+          "description": { "type": "string" }
+        },
+        "additionalProperties": true
+      },
+      "ShadcnRegistryItem": {
+        "type": "object",
+        "description": "Individual shadcn/ui registry item definition served at /us/r/{item}.json.",
+        "required": ["$schema", "name", "type", "title", "description", "files"],
+        "properties": {
+          "$schema": { "type": "string", "format": "uri" },
+          "name": { "type": "string" },
+          "type": { "type": "string" },
+          "title": { "type": "string" },
+          "description": { "type": "string" },
+          "author": { "type": "string" },
+          "registryDependencies": {
+            "type": "array",
+            "items": { "type": "string" }
+          },
+          "files": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "path": { "type": "string" },
+                "type": { "type": "string" },
+                "target": { "type": "string" },
+                "content": { "type": "string" }
+              },
+              "additionalProperties": true
+            }
+          }
+        },
+        "additionalProperties": true
+      },
+      "ScopeChecklistBuilderData": {
+        "type": "object",
+        "description": "OHQS v1 scope checklist and municipal permit coverage dataset.",
+        "required": ["standard", "schema_version", "license", "canonical_url", "coverage_matrix_url"],
+        "properties": {
+          "standard": { "type": "string" },
+          "schema_version": { "type": "string" },
+          "license": { "type": "string" },
+          "canonical_url": { "type": "string", "format": "uri" },
+          "coverage_matrix_url": { "type": "string", "format": "uri" },
+          "updated_on": { "type": "string" },
+          "pricing_policy": { "type": "string" },
+          "publication_policy": { "type": "string" }
+        },
+        "additionalProperties": true
+      },
+      "HomeProjectsResearchData": {
+        "type": "object",
+        "description": "2027 U.S. Home Projects public-record research JSON dataset.",
+        "required": ["schema_version", "provider", "dataset", "canonical_url", "license"],
+        "properties": {
+          "schema_version": { "type": "string" },
+          "provider": { "type": "string" },
+          "dataset": { "type": "string" },
+          "canonical_url": { "type": "string", "format": "uri" },
+          "license": { "type": "string" },
+          "sources_last_read": { "type": "string" },
+          "published_date": { "type": "string" }
+        },
+        "additionalProperties": true
+      },
+      "OembedResponse": {
+        "type": "object",
+        "description": "Standard oEmbed 1.0 JSON response for a public instabids.ai page.",
+        "required": ["version", "type", "provider_name", "provider_url", "title"],
+        "properties": {
+          "version": { "type": "string" },
+          "type": { "type": "string" },
+          "provider_name": { "type": "string" },
+          "provider_url": { "type": "string", "format": "uri" },
+          "title": { "type": "string" },
+          "width": { "type": ["integer", "null"] },
+          "height": { "type": ["integer", "null"] },
+          "cache_age": { "type": ["integer", "null"] },
+          "html": { "type": "string" }
+        },
+        "additionalProperties": true
+      }
+    }
+  }
+}

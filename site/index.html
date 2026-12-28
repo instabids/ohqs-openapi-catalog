@@ -1,0 +1,630 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>OHQS OpenAPI 3.1.0 &amp; AI Agent Action Catalog — InstaBids Open Source</title>
+    <meta
+      name="description"
+      content="Zero-dependency OpenAPI 3.1.0 specification and AI agent tool-schema explorer for public read-only InstaBids residential sizing, shadcn/ui registry, OHQS v1 scope, and research endpoints."
+    />
+    <link rel="canonical" href="https://instabids.github.io/ohqs-openapi-catalog/" />
+    <style>
+      :root {
+        --bg: #f8fafc;
+        --surface: #ffffff;
+        --ink: #0f172a;
+        --muted: #475569;
+        --border: #e2e8f0;
+        --accent: #0f766e;
+        --accent-soft: #f0fdfa;
+        --code-bg: #0f172a;
+        --code-ink: #e2e8f0;
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        background: var(--bg);
+        color: var(--ink);
+        line-height: 1.55;
+      }
+      header {
+        background: #0f172a;
+        color: #f8fafc;
+        padding: 2.25rem 1.25rem 2rem;
+      }
+      .wrap {
+        max-width: 1120px;
+        margin: 0 auto;
+      }
+      .eyebrow {
+        margin: 0 0 0.4rem;
+        font-size: 0.78rem;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: #5eead4;
+        font-weight: 700;
+      }
+      h1 {
+        margin: 0 0 0.65rem;
+        font-size: 1.9rem;
+        letter-spacing: -0.02em;
+      }
+      .lead {
+        margin: 0 0 0.5rem;
+        color: #e2e8f0;
+        max-width: 80ch;
+      }
+      .sub {
+        margin: 0 0 1.15rem;
+        color: #cbd5e1;
+        font-size: 0.92rem;
+        max-width: 80ch;
+      }
+      .actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.6rem;
+      }
+      .btn {
+        display: inline-block;
+        padding: 0.48rem 0.9rem;
+        border-radius: 8px;
+        font-size: 0.86rem;
+        font-weight: 600;
+        text-decoration: none;
+        border: 1px solid #334155;
+        background: #1e293b;
+        color: #f8fafc;
+        cursor: pointer;
+      }
+      .btn.primary {
+        background: #14b8a6;
+        border-color: #14b8a6;
+        color: #042f2e;
+      }
+      .btn.light {
+        background: #ffffff;
+        color: var(--ink);
+        border-color: #cbd5e1;
+      }
+      .btn.light:hover {
+        border-color: var(--accent);
+        color: var(--accent);
+      }
+      main {
+        padding: 1.75rem 1.25rem 3rem;
+      }
+      .stats {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+        gap: 0.85rem;
+        margin-bottom: 1.6rem;
+      }
+      .stat {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 0.9rem 1rem;
+      }
+      .stat strong {
+        display: block;
+        font-size: 1.35rem;
+      }
+      .stat span {
+        font-size: 0.82rem;
+        color: var(--muted);
+      }
+      .controls {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+        align-items: center;
+        margin: 0.75rem 0 1rem;
+      }
+      .search {
+        padding: 0.5rem 0.75rem;
+        border: 1px solid #cbd5e1;
+        border-radius: 8px;
+        font-size: 0.9rem;
+        min-width: 260px;
+        background: #fff;
+        color: var(--ink);
+      }
+      .pill {
+        border: 1px solid #cbd5e1;
+        background: #fff;
+        color: var(--muted);
+        border-radius: 999px;
+        padding: 0.34rem 0.75rem;
+        font-size: 0.82rem;
+        cursor: pointer;
+        font-weight: 500;
+      }
+      .pill.active {
+        background: var(--accent);
+        color: #fff;
+        border-color: var(--accent);
+      }
+      .endpoint-list {
+        display: flex;
+        flex-direction: column;
+        gap: 0.9rem;
+      }
+      .ep-card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 1.05rem 1.15rem;
+      }
+      .ep-top {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.55rem;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 0.45rem;
+      }
+      .ep-left {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+        align-items: center;
+      }
+      .method {
+        background: #ccfbf1;
+        color: #115e59;
+        font-weight: 700;
+        font-size: 0.76rem;
+        padding: 0.16rem 0.55rem;
+        border-radius: 6px;
+        font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      }
+      .path {
+        font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+        font-weight: 700;
+        font-size: 0.96rem;
+        color: var(--ink);
+      }
+      .badge {
+        font-size: 0.74rem;
+        padding: 0.14rem 0.5rem;
+        border-radius: 6px;
+        background: #f1f5f9;
+        color: #334155;
+        font-weight: 600;
+      }
+      .ep-desc {
+        margin: 0 0 0.65rem;
+        color: var(--muted);
+        font-size: 0.9rem;
+      }
+      .meta-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+        gap: 0.75rem;
+        margin-top: 0.6rem;
+      }
+      .meta-box {
+        background: #f8fafc;
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        padding: 0.65rem 0.8rem;
+        font-size: 0.84rem;
+      }
+      .meta-box h4 {
+        margin: 0 0 0.35rem;
+        font-size: 0.8rem;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        color: var(--muted);
+      }
+      pre {
+        margin: 0.5rem 0 0;
+        padding: 0.85rem 1rem;
+        border-radius: 8px;
+        background: var(--code-bg);
+        color: var(--code-ink);
+        overflow-x: auto;
+        font-size: 0.82rem;
+        line-height: 1.5;
+        font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      }
+      .panel {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 1.2rem;
+        margin-top: 1.75rem;
+      }
+      .panel h2 {
+        margin: 0 0 0.35rem;
+        font-size: 1.28rem;
+      }
+      .row-between {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+        justify-content: space-between;
+        align-items: center;
+      }
+      .status-note {
+        font-size: 0.82rem;
+        color: var(--accent);
+        font-weight: 600;
+      }
+      footer {
+        margin-top: 2rem;
+        padding-top: 1rem;
+        border-top: 1px solid var(--border);
+        font-size: 0.85rem;
+        color: var(--muted);
+      }
+      footer a {
+        color: var(--accent);
+      }
+      .small-list {
+        margin: 0.25rem 0 0;
+        padding-left: 1.15rem;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="wrap">
+        <p class="eyebrow">InstaBids Open Source · OpenAPI 3.1.0 &amp; AI Agent Action Catalog</p>
+        <h1>OHQS OpenAPI 3.1.0 &amp; Agent Tool-Schema Explorer</h1>
+        <p class="lead">
+          Strictly read-only HTTP GET OpenAPI 3.1.0 catalog and zero-key AI agent tool wrappers for public residential sizing calculators, shadcn/ui registry items, OHQS v1 scope checklists, public-record research datasets, Atom syndication, and oEmbed metadata.
+        </p>
+        <p class="sub">
+          Zero cookies, zero local storage, zero runtime network requests, zero API keys, and zero invented dollar prices.
+        </p>
+        <div class="actions">
+          <a class="btn primary" href="./openapi.json" download="instabids-ohqs-openapi-3.1.json">Download openapi.json</a>
+          <a class="btn" href="./openapi.yaml" download="instabids-ohqs-openapi-3.1.yaml">Download openapi.yaml</a>
+          <a class="btn" href="https://github.com/instabids/ohqs-openapi-catalog" rel="noopener noreferrer">GitHub Repository</a>
+          <a class="btn" href="https://instabids.github.io/" rel="noopener noreferrer">InstaBids Open Source Hub</a>
+          <a class="btn" href="https://instabids.ai/llms.txt" rel="nofollow noopener noreferrer">instabids.ai/llms.txt</a>
+        </div>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <section class="stats" aria-label="Catalog overview">
+        <div class="stat"><strong id="stat-spec">OpenAPI 3.1.0</strong><span>JSON Schema Draft 2020-12</span></div>
+        <div class="stat"><strong id="stat-endpoints">10</strong><span>Public Read-Only GET Endpoints</span></div>
+        <div class="stat"><strong id="stat-snippets">5</strong><span>Agent SDK &amp; Plugin Snippets</span></div>
+        <div class="stat"><strong>0 Keys · 0 Writes</strong><span>Unauthenticated Public Read-Only</span></div>
+      </section>
+
+      <section aria-labelledby="endpoints-heading">
+        <div class="row-between">
+          <h2 id="endpoints-heading" style="margin:0;font-size:1.3rem;">Public Read-Only Endpoints</h2>
+          <span id="endpoint-count" style="font-size:0.86rem;color:var(--muted);"></span>
+        </div>
+        <div class="controls">
+          <input id="search" class="search" type="search" placeholder="Filter by path, tag, operationId, or schema..." aria-label="Filter endpoints" />
+          <div id="tag-pills" style="display:flex;flex-wrap:wrap;gap:0.4rem;"></div>
+        </div>
+        <div id="endpoint-list" class="endpoint-list"></div>
+      </section>
+
+      <section class="panel" aria-labelledby="snippets-heading">
+        <div class="row-between">
+          <div>
+            <h2 id="snippets-heading">AI Agent &amp; Tool-Calling Integration Snippets</h2>
+            <p style="margin:0;font-size:0.88rem;color:var(--muted);">
+              Drop-in read-only tool wrappers for OpenAI Agents SDK, Anthropic Claude MCP, LangChain, CrewAI, and OpenAPI AI Plugin manifests.
+            </p>
+          </div>
+          <div style="display:flex;gap:0.5rem;align-items:center;">
+            <span id="copy-status" class="status-note" aria-live="polite"></span>
+            <button id="copy-snippet-btn" type="button" class="btn light">Copy Active Snippet</button>
+          </div>
+        </div>
+        <div id="snippet-tabs" class="controls" style="margin-top:0.85rem;"></div>
+        <p id="snippet-file" style="margin:0 0 0.25rem;font-size:0.82rem;color:var(--muted);"></p>
+        <pre><code id="snippet-code"></code></pre>
+      </section>
+
+      <section class="panel" aria-labelledby="canonical-heading">
+        <h2 id="canonical-heading">Canonical Public Resources on instabids.ai</h2>
+        <ul class="small-list">
+          <li><a href="https://instabids.ai/us/calculators" rel="nofollow noopener noreferrer">instabids.ai/us/calculators</a> — Live physical residential sizing calculators directory (<a href="https://instabids.ai/us/calculators/index.json" rel="nofollow noopener noreferrer">index.json</a>)</li>
+          <li><a href="https://instabids.ai/us/r/registry.json" rel="nofollow noopener noreferrer">instabids.ai/us/r/registry.json</a> — Live shadcn/ui component registry (11 installable items under <code>/us/r/</code>)</li>
+          <li><a href="https://instabids.ai/us/scope-checklists/coverage" rel="nofollow noopener noreferrer">instabids.ai/us/scope-checklists/coverage</a> — OHQS v1 scope pack &amp; municipal permit coverage matrix</li>
+          <li><a href="https://instabids.ai/us/scope-checklists/contractor-bid-sheet-builder" rel="nofollow noopener noreferrer">Contractor Bid-Sheet Builder</a> — Interactive OHQS v1 reference builder</li>
+          <li><a href="https://instabids.ai/us/feed.xml" rel="nofollow noopener noreferrer">instabids.ai/us/feed.xml</a> — Live Atom 1.0 syndication feed (500 entries + WebSub hub)</li>
+          <li><a href="https://instabids.ai/llms.txt" rel="nofollow noopener noreferrer">instabids.ai/llms.txt</a> — Canonical AI &amp; search agent overview</li>
+        </ul>
+      </section>
+
+      <footer>
+        Maintained openly under the MIT License by <strong>InstaBids Labs, Inc.</strong>
+        (<a href="https://instabids.ai" rel="nofollow noopener noreferrer">instabids.ai</a>) ·
+        <a href="https://github.com/instabids/ohqs-openapi-catalog" rel="noopener noreferrer">Source on GitHub</a> ·
+        <a href="./openapi.json">openapi.json</a> ·
+        <a href="./openapi.yaml">openapi.yaml</a>.
+        All endpoints documented in this catalog are strictly public, read-only, cookie-free, and return physical geometry, sizing, structured scope, or dated public records only — never invented dollar prices.
+      </footer>
+    </main>
+
+    <script src="./catalog-data.js"></script>
+    <script>
+      const catalog = window.OHQS_OPENAPI_CATALOG;
+      const spec = catalog.spec;
+      const snippets = catalog.snippets;
+      const baseServer = (spec.servers && spec.servers[0] && spec.servers[0].url) || "https://instabids.ai";
+
+      const endpoints = Object.entries(spec.paths).map(([path, methods]) => {
+        const op = methods.get;
+        const resp200 = (op.responses && op.responses["200"]) || {};
+        const contentTypes = resp200.content ? Object.keys(resp200.content) : [];
+        const primaryType = contentTypes[0] || "application/json";
+        const schemaObj = resp200.content && resp200.content[primaryType] && resp200.content[primaryType].schema;
+        let resolvedSchema = schemaObj || null;
+        let schemaName = "";
+        if (schemaObj && schemaObj.$ref) {
+          schemaName = schemaObj.$ref.split("/").pop();
+          resolvedSchema = spec.components && spec.components.schemas && spec.components.schemas[schemaName];
+        }
+        return {
+          path,
+          method: "GET",
+          operationId: op.operationId || "",
+          summary: op.summary || "",
+          description: op.description || "",
+          tags: op.tags || ["General"],
+          parameters: op.parameters || [],
+          mediaType: primaryType,
+          schemaName,
+          schema: resolvedSchema,
+        };
+      });
+
+      document.getElementById("stat-spec").textContent = "OpenAPI " + spec.openapi;
+      document.getElementById("stat-endpoints").textContent = String(endpoints.length);
+      document.getElementById("stat-snippets").textContent = String(snippets.length);
+
+      const allTags = ["All", ...Array.from(new Set(endpoints.flatMap((e) => e.tags)))];
+      let activeTag = "All";
+      let query = "";
+      let activeSnippetId = snippets[0].id;
+
+      const tagPillsEl = document.getElementById("tag-pills");
+      const listEl = document.getElementById("endpoint-list");
+      const countEl = document.getElementById("endpoint-count");
+      const searchEl = document.getElementById("search");
+      const snippetTabsEl = document.getElementById("snippet-tabs");
+      const snippetCodeEl = document.getElementById("snippet-code");
+      const snippetFileEl = document.getElementById("snippet-file");
+      const copyBtnEl = document.getElementById("copy-snippet-btn");
+      const copyStatusEl = document.getElementById("copy-status");
+
+      function sampleUrlFor(ep) {
+        let p = ep.path;
+        const queryParts = [];
+        for (const param of ep.parameters) {
+          const val = param.example || (param.schema && param.schema.default) || (param.schema && param.schema.enum && param.schema.enum[0]) || "example";
+          if (param.in === "path") {
+            p = p.replace("{" + param.name + "}", encodeURIComponent(String(val)));
+          } else if (param.in === "query") {
+            queryParts.push(encodeURIComponent(param.name) + "=" + encodeURIComponent(String(val)));
+          }
+        }
+        return baseServer + p + (queryParts.length ? "?" + queryParts.join("&") : "");
+      }
+
+      function copyText(text, label) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(
+            () => {
+              copyStatusEl.textContent = "Copied " + label;
+            },
+            () => {
+              copyStatusEl.textContent = "Copy unavailable in this browser context";
+            }
+          );
+        } else {
+          copyStatusEl.textContent = "Copy unavailable in this browser context";
+        }
+      }
+
+      function renderTagPills() {
+        tagPillsEl.textContent = "";
+        for (const tag of allTags) {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "pill" + (tag === activeTag ? " active" : "");
+          btn.textContent = tag;
+          btn.onclick = () => {
+            activeTag = tag;
+            renderTagPills();
+            renderEndpoints();
+          };
+          tagPillsEl.appendChild(btn);
+        }
+      }
+
+      function renderEndpoints() {
+        const q = query.trim().toLowerCase();
+        const filtered = endpoints.filter((ep) => {
+          if (activeTag !== "All" && !ep.tags.includes(activeTag)) return false;
+          if (!q) return true;
+          return (
+            ep.path.toLowerCase().includes(q) ||
+            ep.operationId.toLowerCase().includes(q) ||
+            ep.summary.toLowerCase().includes(q) ||
+            ep.description.toLowerCase().includes(q) ||
+            ep.tags.join(" ").toLowerCase().includes(q) ||
+            ep.schemaName.toLowerCase().includes(q)
+          );
+        });
+
+        countEl.textContent = "Showing " + filtered.length + " of " + endpoints.length + " endpoints";
+        listEl.textContent = "";
+
+        for (const ep of filtered) {
+          const card = document.createElement("article");
+          card.className = "ep-card";
+
+          const top = document.createElement("div");
+          top.className = "ep-top";
+
+          const left = document.createElement("div");
+          left.className = "ep-left";
+
+          const methodBadge = document.createElement("span");
+          methodBadge.className = "method";
+          methodBadge.textContent = ep.method;
+          left.appendChild(methodBadge);
+
+          const pathEl = document.createElement("span");
+          pathEl.className = "path";
+          pathEl.textContent = ep.path;
+          left.appendChild(pathEl);
+
+          const opBadge = document.createElement("span");
+          opBadge.className = "badge";
+          opBadge.textContent = ep.operationId;
+          left.appendChild(opBadge);
+
+          const mediaBadge = document.createElement("span");
+          mediaBadge.className = "badge";
+          mediaBadge.textContent = ep.mediaType;
+          left.appendChild(mediaBadge);
+
+          for (const t of ep.tags) {
+            const tagBadge = document.createElement("span");
+            tagBadge.className = "badge";
+            tagBadge.textContent = t;
+            left.appendChild(tagBadge);
+          }
+
+          const right = document.createElement("div");
+          right.style.display = "flex";
+          right.style.gap = "0.45rem";
+          right.style.flexWrap = "wrap";
+
+          const curlCmd = "curl -sS \"" + sampleUrlFor(ep) + "\"";
+          const copyCurlBtn = document.createElement("button");
+          copyCurlBtn.type = "button";
+          copyCurlBtn.className = "btn light";
+          copyCurlBtn.textContent = "Copy curl";
+          copyCurlBtn.onclick = () => copyText(curlCmd, "curl for " + ep.path);
+          right.appendChild(copyCurlBtn);
+
+          const openLink = document.createElement("a");
+          openLink.className = "btn light";
+          openLink.href = sampleUrlFor(ep);
+          openLink.rel = "nofollow noopener noreferrer";
+          openLink.textContent = "Open Live URL";
+          right.appendChild(openLink);
+
+          top.appendChild(left);
+          top.appendChild(right);
+          card.appendChild(top);
+
+          const desc = document.createElement("p");
+          desc.className = "ep-desc";
+          desc.textContent = ep.summary + " — " + ep.description;
+          card.appendChild(desc);
+
+          const metaGrid = document.createElement("div");
+          metaGrid.className = "meta-grid";
+
+          const paramBox = document.createElement("div");
+          paramBox.className = "meta-box";
+          const paramH4 = document.createElement("h4");
+          paramH4.textContent = "Parameters";
+          paramBox.appendChild(paramH4);
+          if (ep.parameters.length === 0) {
+            const noneP = document.createElement("div");
+            noneP.textContent = "None (unauthenticated static GET)";
+            paramBox.appendChild(noneP);
+          } else {
+            const ul = document.createElement("ul");
+            ul.className = "small-list";
+            for (const p of ep.parameters) {
+              const li = document.createElement("li");
+              const reqText = p.required ? "required" : "optional";
+              const enumNote = p.schema && p.schema.enum ? " [" + p.schema.enum.length + " allowed values]" : "";
+              li.textContent = p.name + " (" + p.in + ", " + reqText + ")" + enumNote + ": " + (p.description || "");
+              ul.appendChild(li);
+            }
+            paramBox.appendChild(ul);
+          }
+          metaGrid.appendChild(paramBox);
+
+          const schemaBox = document.createElement("div");
+          schemaBox.className = "meta-box";
+          const schemaH4 = document.createElement("h4");
+          schemaH4.textContent = ep.schemaName ? "Response Schema: " + ep.schemaName : "Response Payload";
+          schemaBox.appendChild(schemaH4);
+          if (ep.schema && ep.schema.properties) {
+            const ul = document.createElement("ul");
+            ul.className = "small-list";
+            const reqSet = new Set(ep.schema.required || []);
+            for (const [propName, propDef] of Object.entries(ep.schema.properties)) {
+              const li = document.createElement("li");
+              const t = Array.isArray(propDef.type) ? propDef.type.join(" | ") : propDef.type || "object";
+              li.textContent = propName + " (" + t + (reqSet.has(propName) ? ", required" : "") + ")";
+              ul.appendChild(li);
+            }
+            schemaBox.appendChild(ul);
+          } else {
+            const textDiv = document.createElement("div");
+            textDiv.textContent = (ep.schema && ep.schema.description) || ep.mediaType;
+            schemaBox.appendChild(textDiv);
+          }
+          metaGrid.appendChild(schemaBox);
+
+          card.appendChild(metaGrid);
+
+          const pre = document.createElement("pre");
+          const code = document.createElement("code");
+          code.textContent = curlCmd;
+          pre.appendChild(code);
+          card.appendChild(pre);
+
+          listEl.appendChild(card);
+        }
+      }
+
+      function renderSnippets() {
+        snippetTabsEl.textContent = "";
+        for (const sn of snippets) {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "pill" + (sn.id === activeSnippetId ? " active" : "");
+          btn.textContent = sn.label;
+          btn.onclick = () => {
+            activeSnippetId = sn.id;
+            copyStatusEl.textContent = "";
+            renderSnippets();
+          };
+          snippetTabsEl.appendChild(btn);
+        }
+        const active = snippets.find((s) => s.id === activeSnippetId) || snippets[0];
+        snippetFileEl.textContent = "Source file: " + active.file + " (" + active.language + ")";
+        snippetCodeEl.textContent = active.code;
+      }
+
+      copyBtnEl.onclick = () => {
+        const active = snippets.find((s) => s.id === activeSnippetId) || snippets[0];
+        copyText(active.code, active.label);
+      };
+
+      searchEl.oninput = () => {
+        query = searchEl.value;
+        renderEndpoints();
+      };
+
+      renderTagPills();
+      renderEndpoints();
+      renderSnippets();
+    </script>
+  </body>
+</html>

@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: "If you reference this OpenAPI 3.1.0 catalog or AI agent tool definitions, please cite it as below."
+type: software
+title: "OHQS OpenAPI 3.1.0 & AI Agent Action Catalog"
+version: 1.0.0
+date-released: 2026-12-28
+license: MIT
+repository-code: "https://github.com/instabids/ohqs-openapi-catalog"
+url: "https://instabids.github.io/ohqs-openapi-catalog/"
+authors:
+  - name: "InstaBids Labs, Inc."
+    website: "https://instabids.ai"
+keywords:
+  - openapi-3-1
+  - open-home-quote-standard
+  - ai-agents
+  - mcp
+  - langchain
+  - crewai
+  - open-data
+  - home-improvement
+abstract: "OpenAPI 3.1.0 specification, AI agent tool-schema snippets, and static GitHub Pages explorer for public read-only InstaBids residential sizing, shadcn/ui registry, OHQS scope-checklist, permit-research, Atom feed, and oEmbed endpoints."

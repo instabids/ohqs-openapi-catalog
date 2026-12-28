@@ -1,0 +1,16 @@
+{
+  "schema_version": "v1",
+  "name_for_human": "InstaBids Open Home Catalog",
+  "name_for_model": "instabids_open_home_catalog",
+  "description_for_human": "Read-only public catalog of residential sizing calculators, shadcn/ui calculator registry items, OHQS v1 scope checklists, public-record home-project datasets, Atom feed, and oEmbed metadata.",
+  "description_for_model": "Read-only public HTTP GET endpoints on https://instabids.ai returning physical residential sizing calculator metadata, shadcn/ui registry items (/us/r/registry.json), Open Home Quote Standard (OHQS) v1 bilingual scope checklists and municipal permit coverage, 2027 U.S. home-projects research JSON, Atom feed, and oEmbed metadata. Never invent dollar prices or contractor quotes; all data represents physical geometry, sizing, structured scope, and dated public records.",
+  "auth": {
+    "type": "none"
+  },
+  "api": {
+    "type": "openapi",
+    "url": "https://instabids.github.io/ohqs-openapi-catalog/openapi.json"
+  },
+  "contact_email": "support@instabids.ai",
+  "legal_info_url": "https://instabids.ai/llms.txt"
+}

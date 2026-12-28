@@ -1,0 +1,20 @@
+{
+  "$schema": "https://context7.com/schema/context7.json",
+  "projectTitle": "OHQS OpenAPI 3.1.0 & AI Agent Action Catalog",
+  "description": "Validated OpenAPI 3.1.0 specification (YAML & JSON), zero-key AI agent tool snippets (OpenAI Agents, Claude MCP, LangChain, CrewAI, ai-plugin), and static explorer for public read-only InstaBids endpoints.",
+  "folders": [
+    "spec",
+    "snippets",
+    "site"
+  ],
+  "excludeFolders": [
+    ".git"
+  ],
+  "excludeFiles": [],
+  "rules": [
+    "Every operation in spec/openapi.json and spec/openapi.yaml is strictly read-only HTTP GET against public endpoints on https://instabids.ai.",
+    "Never invent or estimate dollar prices or contractor quotes; public endpoints return physical sizing formulas, OHQS v1 scope metadata, registry definitions, and dated public-record references only.",
+    "Use the /us/r/registry.json and /us/r/{item}.json paths for shadcn/ui registry items.",
+    "Do not add write operations, authentication headers, API keys, or contractor vetting claims."
+  ]
+}
